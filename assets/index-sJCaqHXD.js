@@ -345,7 +345,7 @@ Error generating stack: `+c.message+`
             0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; }
             40% { transform: scale(1); opacity: 1; }
           }
-        `})]})})}const RS="https://chat.whatsapp.com/F2xx3ceRh3AGJi1o9QzQLI";function AS(){const[n,o]=x.useState(!1),[s,l]=x.useState(!1);x.useEffect(()=>{const d=setTimeout(()=>{try{sessionStorage.getItem("wa-popup-dismissed")||o(!0)}catch{}},2e3);return()=>clearTimeout(d)},[]);function u(){l(!0);try{sessionStorage.setItem("wa-popup-dismissed","1")}catch{}o(!1)}return!n||s?null:C.jsxs("div",{className:"fixed bottom-6 right-5 z-[500] flex flex-col items-end gap-2 animate-in fade-in slide-in-from-bottom-4 duration-500",style:{animation:"waPopupIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both"},children:[C.jsx("style",{children:`
+        `})]})})}const RS="https://chat.whatsapp.com/F2xx3ceRh3AGJi1o9QzQLI";function AS(){const[n,o]=x.useState(!1),[s,l]=x.useState(!1);x.useEffect(()=>{const d=setTimeout(()=>{try{!location.pathname.startsWith("/watch")&&!sessionStorage.getItem("wa-popup-dismissed")&&o(!0)}catch{}},2e3);return()=>clearTimeout(d)},[]);function u(){l(!0);try{sessionStorage.setItem("wa-popup-dismissed","1")}catch{}o(!1)}return!n||s?null:C.jsxs("div",{className:"fixed bottom-6 right-5 z-[500] flex flex-col items-end gap-2 animate-in fade-in slide-in-from-bottom-4 duration-500",style:{animation:"waPopupIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both"},children:[C.jsx("style",{children:`
         @keyframes waPopupIn {
           from { opacity: 0; transform: translateY(20px) scale(0.85); }
           to   { opacity: 1; transform: translateY(0)   scale(1); }

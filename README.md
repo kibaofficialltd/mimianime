@@ -62,6 +62,14 @@ assets/
   *.js                   42 lazy-loaded route chunks (incl. hls.js player)
 ```
 
+## Player enhancements (`enhance.js`)
+
+- Keyboard shortcuts: Space/K play, arrows seek/volume, F fullscreen,
+  P picture-in-picture, C captions, `,`/`.` speed, `?` help
+- Double-click video for fullscreen
+- Help panel with an explanation of direct Server 1 vs `[Web]` sources
+- WhatsApp popup no longer auto-opens over the watch page
+
 ## Notes
 
 - The episode-list endpoint at `/api/anime/episodes/{id}` still points to the
