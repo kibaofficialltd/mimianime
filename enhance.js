@@ -292,6 +292,8 @@
   const observer = new MutationObserver(() => {
     const video = currentVideo();
     if (video) bindVideo(video);
+    const btn = document.getElementById("mimi-help-btn");
+    if (btn) btn.classList.toggle("show", isWatchPage() && !!video && !video.hidden);
   });
 
   function init() {
