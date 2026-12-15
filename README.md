@@ -1,5 +1,8 @@
 # MimiAnime
 
+**Live:** https://mimianime.vercel.app
+**Repo:** https://github.com/kibaofficialltd/mimianime
+
 ![MimiAnime](logo-full.png)
 
 A pink-neon anime, manga, manhwa and novel universe — rebranded from the
