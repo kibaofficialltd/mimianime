@@ -48,6 +48,51 @@
     #mimi-help-card .close { float: right; cursor: pointer; border: 0; background: none; color: #c7a9bd; font-size: 22px; line-height: 1; padding: 0 2px; }
     #mimi-help-card .close:hover { color: #fff; }
     video:focus-visible { outline: 2px solid #f43f9d; outline-offset: 2px; }
+    body.mimi-apk-bar-open { padding-top: 44px; }
+    body.mimi-apk-bar-open header.fixed.top-0 { top: 44px !important; }
+    #mimi-apk-banner {
+      position: fixed; top: 0; left: 0; right: 0; height: 44px; z-index: 60;
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 0 12px;
+      background: linear-gradient(90deg, #160c1a 0%, #24102b 50%, #160c1a 100%);
+      border-bottom: 1px solid rgba(244,63,157,.45);
+      box-shadow: 0 4px 18px rgba(0,0,0,.45);
+      font: 500 12.5px/1.2 Outfit, Inter, sans-serif; color: #f8eef5;
+    }
+    #mimi-apk-banner.show { display: flex; }
+    #mimi-apk-banner .mimi-apk-left {
+      display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1;
+    }
+    #mimi-apk-banner .mimi-apk-left img {
+      width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0; object-fit: cover;
+      border: 1px solid rgba(244,63,157,.5);
+    }
+    #mimi-apk-banner .mimi-apk-text {
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    #mimi-apk-banner .mimi-apk-sub { color: #cfa8c2; margin-left: 6px; font-weight: 400; }
+    #mimi-apk-banner .mimi-apk-actions {
+      display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+    }
+    #mimi-apk-banner .mimi-apk-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: linear-gradient(135deg, #f43f9d, #c026d3);
+      color: #fff; text-decoration: none; font-weight: 700; font-size: 12px;
+      padding: 6px 12px; border-radius: 999px;
+      box-shadow: 0 2px 10px rgba(244,63,157,.4);
+      transition: transform .15s ease, filter .15s ease;
+    }
+    #mimi-apk-banner .mimi-apk-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    #mimi-apk-banner .mimi-apk-close {
+      border: 0; background: transparent; color: #c7a9bd; cursor: pointer;
+      font-size: 18px; line-height: 1; padding: 2px 4px;
+    }
+    #mimi-apk-banner .mimi-apk-close:hover { color: #fff; }
+    @media (max-width: 640px) {
+      #mimi-apk-banner .mimi-apk-sub { display: none; }
+      #mimi-apk-banner { padding: 0 8px; gap: 6px; }
+      #mimi-apk-banner .mimi-apk-btn { padding: 5px 10px; font-size: 11.5px; }
+    }
   `;
   document.head.appendChild(style);
 
@@ -288,15 +333,76 @@
   window.addEventListener("popstate", routeUpdate);
   window.addEventListener("hashchange", routeUpdate);
 
-  // Watch for lazily-mounted videos (episode/source changes).
+  // Watch for lazily-mounted videos (episode/source changes) and header navigation drawer.
   const observer = new MutationObserver(() => {
+    ensureNavReleaseLink();
     const video = currentVideo();
     if (video) bindVideo(video);
     const btn = document.getElementById("mimi-help-btn");
     if (btn) btn.classList.toggle("show", isWatchPage() && !!video && !video.hidden);
   });
 
+  const RELEASES_PAGE_URL = "https://github.com/kibaofficialltd/mimianime-app/releases/latest";
+  const APK_DOWNLOAD_URL = "https://github.com/kibaofficialltd/mimianime-app/releases/latest/download/MimiAnime-v1.0.0.apk";
+
+  function ensureNavReleaseLink() {
+    const desktopNav = document.querySelector("header nav");
+    if (desktopNav && !desktopNav.querySelector(".mimi-nav-release")) {
+      const a = document.createElement("a");
+      a.href = RELEASES_PAGE_URL;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.className = "mimi-nav-release px-3 py-1.5 rounded text-sm font-medium transition-colors text-accent hover:text-foreground hover:bg-muted/60";
+      a.textContent = "App Release";
+      desktopNav.appendChild(a);
+    }
+    const mobileNav = document.querySelector("header div.border-t nav");
+    if (mobileNav && !mobileNav.querySelector(".mimi-nav-release-mobile")) {
+      const a = document.createElement("a");
+      a.href = RELEASES_PAGE_URL;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.className = "mimi-nav-release-mobile px-3 py-2 rounded text-sm font-medium transition-colors text-accent hover:text-foreground hover:bg-muted/60";
+      a.textContent = "App Release (APK)";
+      mobileNav.appendChild(a);
+    }
+  }
+
+  function ensureApkBanner() {
+    if (document.getElementById("mimi-apk-banner")) return;
+    let dismissed = false;
+    try { dismissed = sessionStorage.getItem("mimi-apk-dismissed") === "1"; } catch {}
+    const bar = document.createElement("div");
+    bar.id = "mimi-apk-banner";
+    bar.innerHTML = `
+      <div class="mimi-apk-left">
+        <img src="/android-chrome-192x192.png" alt="MimiAnime App" />
+        <div class="mimi-apk-text">
+          <strong>MimiAnime Android App</strong>
+          <span class="mimi-apk-sub">· Anime, Donghua, Manga, Novels &amp; Offline Downloads (6 MB)</span>
+        </div>
+      </div>
+      <div class="mimi-apk-actions">
+        <a class="mimi-apk-btn" href="${APK_DOWNLOAD_URL}" target="_blank" rel="noopener noreferrer">Download Now</a>
+        <button class="mimi-apk-close" type="button" aria-label="Dismiss app banner">×</button>
+      </div>`;
+    document.body.prepend(bar);
+
+    const setOpen = (open) => {
+      bar.classList.toggle("show", open);
+      document.body.classList.toggle("mimi-apk-bar-open", open);
+    };
+    setOpen(!dismissed);
+
+    bar.querySelector(".mimi-apk-close").addEventListener("click", () => {
+      setOpen(false);
+      try { sessionStorage.setItem("mimi-apk-dismissed", "1"); } catch {}
+    });
+  }
+
   function init() {
+    ensureApkBanner();
+    ensureNavReleaseLink();
     ensureHelp();
     observer.observe(document.body, { childList: true, subtree: true });
     routeUpdate();
