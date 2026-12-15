@@ -15,6 +15,7 @@ Live data comes from AniList, Jikan, TMDB, AniSkip and MegaPlay. See
 ## Stack
 
 - Static React SPA (Vite production build) — no build step required
+- HLS playback via hls.js for the download server + native HLS fallback
 - Vanilla static hosting, configured for Vercel
 - Client-side routing with SPA fallback via `vercel.json`
 
@@ -58,7 +59,7 @@ splash-*.png             mascot greetings / loading art
 assets/
   index-sJCaqHXD.js      main bundle
   index-CC8hboZi.css     styles + theme overrides
-  *.js                   40 lazy-loaded route chunks
+  *.js                   42 lazy-loaded route chunks (incl. hls.js player)
 ```
 
 ## Notes
