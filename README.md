@@ -1,6 +1,6 @@
 # MimiAnime
 
-**Live:** https://mimianime.vercel.app
+**Live:** https://mimianime.vercel.app · https://mimi-anime.duckdns.org
 **Repo:** https://github.com/kibaofficialltd/mimianime
 
 ![MimiAnime](logo-full.png)
@@ -15,7 +15,8 @@ Live data comes from AniList, Jikan, TMDB, AniSkip and MegaPlay. See
 ## Stack
 
 - Static React SPA (Vite production build) — no build step required
-- HLS playback via hls.js for the download server + native HLS fallback
+- Default watch player: MegaPlay embed (Server 2), with a native HLS backup (Server 1)
+- HLS playback via hls.js for the native backup + native HLS fallback
 - Vanilla static hosting, configured for Vercel
 - Client-side routing with SPA fallback via `vercel.json`
 
@@ -67,11 +68,16 @@ assets/
 - Keyboard shortcuts: Space/K play, arrows seek/volume, F fullscreen,
   P picture-in-picture, C captions, `,`/`.` speed, `?` help
 - Double-click video for fullscreen
-- Help panel with an explanation of direct Server 1 vs `[Web]` sources
+- Help panel for the built-in backup player (hidden while the Server 2 embed is active)
 - WhatsApp popup no longer auto-opens over the watch page
 
 ## Notes
 
+- The site itself contains no ad code. Server 2 is a third-party MegaPlay embed;
+  backup sources are third-party too. If a backup opens a popup, switch back to
+  Server 2.
+- The DuckDNS domain `mimi-anime.duckdns.org` points at Vercel with an A record
+  (`216.198.79.1`). HTTPS is issued automatically by Vercel.
 - The episode-list endpoint at `/api/anime/episodes/{id}` still points to the
   original Animeastral deployment (`https://animeastral.qzz.io`) because the
   static build has no backend. If you add your own backend, update the

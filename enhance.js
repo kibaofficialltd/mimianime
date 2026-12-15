@@ -221,7 +221,7 @@
       <div id="mimi-help-card" role="dialog" aria-modal="true" aria-label="Player shortcuts">
         <button class="close" type="button" aria-label="Close">×</button>
         <h2>Watch shortcuts</h2>
-        <p class="sub">Work when the direct player (Server&nbsp;1) is active.</p>
+        <p class="sub">These control the built-in backup player. The recommended Server&nbsp;2 has its own controls.</p>
         <div class="row"><span><kbd>Space</kbd> / <kbd>K</kbd></span><span>Play / pause</span></div>
         <div class="row"><span><kbd>←</kbd> <kbd>→</kbd> or <kbd>J</kbd> <kbd>L</kbd></span><span>Seek 5 seconds</span></div>
         <div class="row"><span><kbd>↑</kbd> <kbd>↓</kbd></span><span>Volume</span></div>
@@ -231,7 +231,7 @@
         <div class="row"><span><kbd>C</kbd></span><span>Captions on / off</span></div>
         <div class="row"><span><kbd>,</kbd> <kbd>.</kbd></span><span>Playback speed</span></div>
         <div class="row"><span><kbd>?</kbd></span><span>This panel</span></div>
-        <div class="note"><strong>About ads:</strong> Server&nbsp;1 is the site's direct stream and has no ads. Sources marked <em>[Web]</em> are third-party embeds — if one opens an ad window, close it and pick another source.</div>
+        <div class="note"><strong>About ads:</strong> MimiAnime itself has no ad code. Server&nbsp;2 is the recommended third-party player; if a backup source ever opens a popup, close it and switch back to Server&nbsp;2.</div>
       </div>`;
     document.body.appendChild(backdrop);
     backdrop.addEventListener("click", (event) => {
@@ -259,16 +259,17 @@
   function routeUpdate() {
     ensureHelp();
     const onWatch = isWatchPage();
-    const btn = document.getElementById("mimi-help-btn");
-    if (btn) btn.classList.toggle("show", onWatch);
     const video = currentVideo();
+    const btn = document.getElementById("mimi-help-btn");
+    const videoReady = !!video && !video.hidden;
+    if (btn) btn.classList.toggle("show", onWatch && videoReady);
     if (video) bindVideo(video);
     if (onWatch && video && !tipShown) {
       tipShown = true;
       try {
         if (!sessionStorage.getItem("mimi-watch-tip")) {
           sessionStorage.setItem("mimi-watch-tip", "1");
-          setTimeout(() => toast("Tip: Server 1 is ad-free · press ? for shortcuts", 4200), 1800);
+          setTimeout(() => toast("Tip: Server 2 is the recommended player · press ? for shortcuts", 4200), 1800);
         }
       } catch {}
     }
